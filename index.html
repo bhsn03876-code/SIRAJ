@@ -157,7 +157,40 @@ section.classList.add("hidden");
 });
 document.getElementById(page).classList.remove("hidden");
 }
+async function loadSurahList(){
+ const select=document.getElementById("surahSelect");
+ const response=await fetch("https://api.alquran.cloud/v1/surah");
+ const result=await response.json();
 
+ result.data.forEach(s=>{
+  let option=document.createElement("option");
+  option.value=s.number;
+  option.textContent=s.number+" - "+s.name;
+  select.appendChild(option);
+ });
+}
+
+async function loadSurah(number){
+ const box=document.getElementById("quranText");
+
+ if(!number)return;
+
+ box.innerHTML="جاري تحميل السورة...";
+
+ const response=await fetch(
+ "https://api.alquran.cloud/v1/surah/"+number
+ );
+
+ const result=await response.json();
+
+ box.innerHTML="<h3>"+result.data.name+"</h3>";
+
+ result.data.ayahs.forEach(a=>{
+  box.innerHTML+="<p>"+a.text+" ۞</p>";
+ });
+}
+
+loadSurahList();
 </script>
 
 </body>
