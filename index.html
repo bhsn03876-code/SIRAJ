@@ -104,10 +104,17 @@ display:none;
 <p>رفيقك اليومي للعبادة والذكر.</p>
 <h3>ماذا تريد أن تفعل اليوم؟</h3>
 </section>
-
 <section id="quran" class="card hidden">
 <h2>📖 القرآن الكريم</h2>
-<p>اقرأ القرآن الكريم وتدبر آياته.</p>
+<p>اقرأ القرآن الكريم وتدبر آياته</p>
+
+<select id="surahSelect" onchange="loadSurah(this.value)">
+<option value="">اختر السورة</option>
+</select>
+
+<div id="quranText">
+اختر سورة للقراءة
+</div>
 </section>
 
 <section id="azkar" class="card hidden">
