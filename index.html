@@ -157,19 +157,28 @@ section.classList.add("hidden");
 });
 document.getElementById(page).classList.remove("hidden");
 }
-async function loadSurahList(){
- const select=document.getElementById("surahSelect");
- const response=await fetch("https://api.alquran.cloud/v1/surah");
- const result=await response.json();
 
- result.data.forEach(s=>{
-  let option=document.createElement("option");
-  option.value=s.number;
-  option.textContent=s.number+" - "+s.name;
-  select.appendChild(option);
- });
 }
+async function loadSurahList(){
+  const select=document.getElementById("surahSelect");
 
+  try {
+    const response=await fetch("https://api.alquran.cloud/v1/surah");
+    const result=await response.json();
+
+    select.innerHTML='<option value="">اختر السورة</option>';
+
+    result.data.forEach(s=>{
+      let option=document.createElement("option");
+      option.value=s.number;
+      option.textContent=s.number+" - "+s.name;
+      select.appendChild(option);
+    });
+
+  } catch(error) {
+    select.innerHTML='<option>تعذر تحميل السور</option>';
+  }
+}
 async function loadSurah(number){
  const box=document.getElementById("quranText");
 
